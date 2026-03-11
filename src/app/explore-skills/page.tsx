@@ -1,15 +1,15 @@
-
 "use client"
 
 import Navbar from "@/components/layout/Navbar"
 import Footer from "@/components/layout/Footer"
-import { Button } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Input } from "@/components/ui/input"
 import { Card, CardContent, CardFooter } from "@/components/ui/card"
-import { Star, Search, Filter, ArrowRight } from "lucide-react"
+import { Star, Search, Filter } from "lucide-react"
 import Link from "next/link"
 import Image from "next/image"
+import { cn } from "@/lib/utils"
 
 const skills = [
   { id: 1, title: "HTML Basics for Web", teacher: "Alex Chen", level: "Beginner", rating: 4.8, reviews: 120, price: "$9.99", img: "coding" },
@@ -51,9 +51,9 @@ export default function ExploreSkillsPage() {
             <div className="flex w-full md:w-auto items-center gap-3">
               <div className="relative flex-grow md:w-80">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-                <Input placeholder="Search for any skill..." className="pl-10 rounded-full bg-white border-muted shadow-sm" />
+                <Input suppressHydrationWarning placeholder="Search for any skill..." className="pl-10 rounded-full bg-white border-muted shadow-sm" />
               </div>
-              <Button variant="outline" className="rounded-full gap-2 px-5">
+              <Button variant="outline" className="rounded-full gap-2 px-5" suppressHydrationWarning>
                 <Filter className="w-4 h-4" /> Filter
               </Button>
             </div>
@@ -62,7 +62,7 @@ export default function ExploreSkillsPage() {
           {/* Categories */}
           <div className="flex gap-3 overflow-x-auto pb-4 no-scrollbar">
             {["All", "Coding", "Design", "Marketing", "Video", "Writing", "Business", "Music", "Photography"].map((cat) => (
-              <Button key={cat} variant={cat === "All" ? "default" : "secondary"} className="rounded-full whitespace-nowrap px-6">
+              <Button key={cat} variant={cat === "All" ? "default" : "secondary"} className="rounded-full whitespace-nowrap px-6" suppressHydrationWarning>
                 {cat}
               </Button>
             ))}
@@ -98,13 +98,17 @@ export default function ExploreSkillsPage() {
                   </div>
                 </CardContent>
                 <CardFooter className="p-6 pt-0 flex gap-2">
-                  <Link href={`/course/${skill.id}`} className="flex-1">
-                    <Button className="w-full rounded-full bg-primary hover:bg-primary/90">Enroll</Button>
+                  <Link 
+                    href={`/course/${skill.id}`} 
+                    className={cn(buttonVariants({ variant: "default" }), "flex-1 rounded-full")}
+                  >
+                    Enroll
                   </Link>
-                  <Link href="/swap-skill">
-                    <Button variant="outline" className="rounded-full border-secondary text-secondary-foreground hover:bg-secondary/5 px-3">
-                      Swap
-                    </Button>
+                  <Link 
+                    href="/swap-skill"
+                    className={cn(buttonVariants({ variant: "outline" }), "rounded-full border-secondary text-secondary-foreground hover:bg-secondary/5 px-3")}
+                  >
+                    Swap
                   </Link>
                 </CardFooter>
               </Card>
@@ -113,7 +117,7 @@ export default function ExploreSkillsPage() {
 
           {/* Pagination */}
           <div className="flex justify-center pt-8">
-            <Button variant="outline" className="rounded-full px-8">Load More Skills</Button>
+            <Button variant="outline" className="rounded-full px-8" suppressHydrationWarning>Load More Skills</Button>
           </div>
         </div>
       </main>

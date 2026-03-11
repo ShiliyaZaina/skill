@@ -1,15 +1,16 @@
-
 "use client"
 
 import Navbar from "@/components/layout/Navbar"
 import Footer from "@/components/layout/Footer"
-import { Button } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
 import { Progress } from "@/components/ui/progress"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { Play, Calendar, Star, MessageSquare, BookOpen, Search } from "lucide-react"
+import { Badge } from "@/components/ui/badge"
+import { Play, Calendar, BookOpen, Search, MessageSquare } from "lucide-react"
 import Link from "next/link"
 import Image from "next/image"
+import { cn } from "@/lib/utils"
 
 export default function DashboardPage() {
   const ongoingCourses = [
@@ -35,10 +36,10 @@ export default function DashboardPage() {
               <p className="text-muted-foreground">You have 2 lessons to complete today.</p>
             </div>
             <div className="flex gap-3">
-              <Button variant="outline" className="rounded-full gap-2">
+              <Button variant="outline" className="rounded-full gap-2" suppressHydrationWarning>
                 <Calendar className="w-4 h-4" /> Schedule
               </Button>
-              <Button className="rounded-full bg-primary gap-2">
+              <Button className="rounded-full bg-primary gap-2" suppressHydrationWarning>
                 <BookOpen className="w-4 h-4" /> Resume Learning
               </Button>
             </div>
@@ -64,7 +65,7 @@ export default function DashboardPage() {
                             className="object-cover"
                           />
                           <div className="absolute inset-0 bg-black/20 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity">
-                            <Button size="icon" className="rounded-full w-12 h-12 bg-white/90 text-primary">
+                            <Button size="icon" className="rounded-full w-12 h-12 bg-white/90 text-primary" suppressHydrationWarning>
                               <Play className="w-6 h-6 fill-primary" />
                             </Button>
                           </div>
@@ -114,7 +115,7 @@ export default function DashboardPage() {
                     <Card className="rounded-3xl border-2 border-dashed border-muted bg-transparent flex flex-col items-center justify-center p-6 text-center space-y-3">
                       <Search className="w-8 h-8 text-muted-foreground" />
                       <p className="text-xs text-muted-foreground">Find more skills tailored to your interests.</p>
-                      <Button variant="ghost" size="sm" className="text-primary text-xs font-bold">Explore All</Button>
+                      <Button variant="ghost" size="sm" className="text-primary text-xs font-bold" suppressHydrationWarning>Explore All</Button>
                     </Card>
                   </div>
                 </TabsContent>
@@ -126,7 +127,7 @@ export default function DashboardPage() {
                       </div>
                       <h3 className="text-xl font-bold">Ready to share your knowledge?</h3>
                       <p className="text-muted-foreground max-w-xs">Start creating your first course and help other students grow.</p>
-                      <Button className="rounded-full bg-accent text-accent-foreground font-bold px-8">Create New Course</Button>
+                      <Button className="rounded-full bg-accent text-accent-foreground font-bold px-8" suppressHydrationWarning>Create New Course</Button>
                    </div>
                 </TabsContent>
 
@@ -142,8 +143,8 @@ export default function DashboardPage() {
                           </div>
                         </div>
                         <div className="flex gap-2">
-                          <Button size="sm" variant="outline" className="rounded-full px-4">Decline</Button>
-                          <Button size="sm" className="rounded-full bg-primary px-4">Accept</Button>
+                          <Button size="sm" variant="outline" className="rounded-full px-4" suppressHydrationWarning>Decline</Button>
+                          <Button size="sm" className="rounded-full bg-primary px-4" suppressHydrationWarning>Accept</Button>
                         </div>
                       </div>
                     ))}
@@ -175,7 +176,7 @@ export default function DashboardPage() {
                       <p className="text-[10px] uppercase text-white/40 font-bold tracking-widest">Courses</p>
                     </div>
                   </div>
-                  <Button variant="outline" className="w-full rounded-full border-white/20 hover:bg-white/10 text-white">
+                  <Button variant="outline" className="w-full rounded-full border-white/20 hover:bg-white/10 text-white" suppressHydrationWarning>
                     Edit Profile
                   </Button>
                 </div>
@@ -201,7 +202,7 @@ export default function DashboardPage() {
                       </div>
                     </div>
                   ))}
-                  <Button variant="ghost" className="w-full rounded-full text-muted-foreground text-xs">View full schedule</Button>
+                  <Button variant="ghost" className="w-full rounded-full text-muted-foreground text-xs" suppressHydrationWarning>View full schedule</Button>
                 </div>
               </Card>
 
@@ -212,8 +213,11 @@ export default function DashboardPage() {
                     </div>
                     <h4 className="font-bold">Chat with Peers</h4>
                     <p className="text-xs text-muted-foreground">You have 3 unread messages in your inbox.</p>
-                    <Link href="/messages" className="w-full">
-                      <Button className="w-full rounded-full bg-secondary text-secondary-foreground font-bold">Open Messages</Button>
+                    <Link 
+                      href="/messages" 
+                      className={cn(buttonVariants({ variant: "secondary" }), "w-full rounded-full font-bold")}
+                    >
+                      Open Messages
                     </Link>
                  </div>
               </Card>

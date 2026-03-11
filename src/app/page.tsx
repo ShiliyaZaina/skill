@@ -1,12 +1,12 @@
-
 import Navbar from "@/components/layout/Navbar"
 import Footer from "@/components/layout/Footer"
-import { Button } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent } from "@/components/ui/card"
 import { ArrowRight, Star, Users, Zap, ShieldCheck } from "lucide-react"
 import Link from "next/link"
 import Image from "next/image"
+import { cn } from "@/lib/utils"
 
 export default function LandingPage() {
   const popularSkills = [
@@ -37,15 +37,17 @@ export default function LandingPage() {
                 SkillSwap connects students who want to learn with students who can teach — making learning affordable, social, and accessible for everyone.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
-                <Link href="/signup">
-                  <Button size="lg" className="rounded-full px-8 h-14 text-lg bg-primary hover:scale-105 transition-transform shadow-lg shadow-primary/20">
-                    Get Started Free
-                  </Button>
+                <Link 
+                  href="/signup" 
+                  className={cn(buttonVariants({ size: "lg" }), "rounded-full px-8 h-14 text-lg bg-primary hover:scale-105 transition-transform shadow-lg shadow-primary/20")}
+                >
+                  Get Started Free
                 </Link>
-                <Link href="/explore-skills">
-                  <Button variant="outline" size="lg" className="rounded-full px-8 h-14 text-lg border-2 hover:bg-muted">
-                    Explore Skills
-                  </Button>
+                <Link 
+                  href="/explore-skills" 
+                  className={cn(buttonVariants({ variant: "outline", size: "lg" }), "rounded-full px-8 h-14 text-lg border-2 hover:bg-muted")}
+                >
+                  Explore Skills
                 </Link>
               </div>
               <div className="flex items-center gap-4 text-sm text-muted-foreground">
@@ -80,7 +82,7 @@ export default function LandingPage() {
                       <p className="text-xs text-muted-foreground">Progress: 65%</p>
                     </div>
                   </div>
-                  <Button size="sm" className="rounded-full h-8 px-4">Resume</Button>
+                  <Button size="sm" className="rounded-full h-8 px-4" suppressHydrationWarning>Resume</Button>
                 </div>
               </div>
             </div>
@@ -117,10 +119,11 @@ export default function LandingPage() {
               <h2 className="text-4xl font-headline font-bold">Most Popular Skills</h2>
               <p className="text-muted-foreground">The most in-demand skills among students right now.</p>
             </div>
-            <Link href="/explore-skills">
-              <Button variant="ghost" className="text-primary font-bold group">
-                View All Skills <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </Button>
+            <Link 
+              href="/explore-skills" 
+              className={cn(buttonVariants({ variant: "ghost" }), "text-primary font-bold group")}
+            >
+              View All Skills <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
           
@@ -163,15 +166,17 @@ export default function LandingPage() {
               Join thousands of students who are already learning, teaching, and growing together on SkillSwap.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center relative z-10">
-              <Link href="/signup">
-                <Button size="lg" className="rounded-full bg-white text-primary hover:bg-white/90 h-14 px-8 text-lg font-bold">
-                  Create Account
-                </Button>
+              <Link 
+                href="/signup" 
+                className={cn(buttonVariants({ size: "lg" }), "rounded-full bg-white text-primary hover:bg-white/90 h-14 px-8 text-lg font-bold")}
+              >
+                Create Account
               </Link>
-              <Link href="/swap-skill">
-                <Button size="lg" variant="outline" className="rounded-full bg-transparent border-white/30 text-white hover:bg-white/10 h-14 px-8 text-lg">
-                  Explore Swaps
-                </Button>
+              <Link 
+                href="/swap-skill" 
+                className={cn(buttonVariants({ variant: "outline", size: "lg" }), "rounded-full bg-transparent border-white/30 text-white hover:bg-white/10 h-14 px-8 text-lg")}
+              >
+                Explore Swaps
               </Link>
             </div>
           </div>
