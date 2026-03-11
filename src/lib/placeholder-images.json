@@ -1,3 +1,58 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-learn",
+      "description": "Student learning on a laptop",
+      "imageUrl": "https://picsum.photos/seed/learn/1200/800",
+      "imageHint": "student learning"
+    },
+    {
+      "id": "coding-course",
+      "description": "Coding on a laptop screen",
+      "imageUrl": "https://picsum.photos/seed/coding/600/400",
+      "imageHint": "coding programming"
+    },
+    {
+      "id": "design-course",
+      "description": "UI design on a tablet",
+      "imageUrl": "https://picsum.photos/seed/design/600/400",
+      "imageHint": "ui design"
+    },
+    {
+      "id": "marketing-course",
+      "description": "Digital marketing analytics",
+      "imageUrl": "https://picsum.photos/seed/marketing/600/400",
+      "imageHint": "digital marketing"
+    },
+    {
+      "id": "photo-course",
+      "description": "Professional camera and lenses",
+      "imageUrl": "https://picsum.photos/seed/photo/600/400",
+      "imageHint": "photography camera"
+    },
+    {
+      "id": "video-course",
+      "description": "Video editing software interface",
+      "imageUrl": "https://picsum.photos/seed/video/600/400",
+      "imageHint": "video editing"
+    },
+    {
+      "id": "user-1",
+      "description": "Student portrait 1",
+      "imageUrl": "https://picsum.photos/seed/user1/200/200",
+      "imageHint": "student portrait"
+    },
+    {
+      "id": "user-2",
+      "description": "Student portrait 2",
+      "imageUrl": "https://picsum.photos/seed/user2/200/200",
+      "imageHint": "student portrait"
+    },
+    {
+      "id": "user-3",
+      "description": "Student portrait 3",
+      "imageUrl": "https://picsum.photos/seed/user3/200/200",
+      "imageHint": "student portrait"
+    }
+  ]
 }
